@@ -1,0 +1,326 @@
+Table users {
+id integer [pk, increment]
+email varchar
+phone_number varchar
+auth_provider varchar
+email_verified boolean
+is_active boolean
+created_at timestamp
+updated_at timestamp
+last_login_at timestamp
+}
+
+Table user_profiles {
+id integer [pk, increment]
+user_id integer [not null]
+name varchar
+dob date
+gender_id integer
+city varchar
+state varchar
+country varchar
+latitude decimal
+longitude decimal
+anonymous_username varchar
+avatar_id integer
+bio text
+created_at timestamp
+updated_at timestamp
+}
+
+Table onboarding_progress {
+id integer [pk, increment]
+user_id integer
+current_step integer
+last_completed_step integer
+completed boolean
+completed_at timestamp
+updated_at timestamp
+}
+
+Table genders {
+id integer [pk, increment]
+name varchar
+display_order integer
+is_active boolean
+}
+
+Table relationship_goals {
+id integer [pk, increment]
+name varchar
+description text
+display_order integer
+is_active boolean
+}
+
+Table interest_categories {
+id integer [pk, increment]
+name varchar
+icon varchar
+display_order integer
+is_active boolean
+}
+
+Table interests {
+id integer [pk, increment]
+category_id integer
+name varchar
+description text
+icon varchar
+popularity_score integer
+display_order integer
+is_active boolean
+}
+
+Table user_interests {
+id integer [pk, increment]
+user_id integer
+interest_id integer
+weight integer
+created_at timestamp
+}
+
+Table hobbies {
+id integer [pk, increment]
+name varchar
+icon varchar
+display_order integer
+is_active boolean
+}
+
+Table user_hobbies {
+id integer [pk, increment]
+user_id integer
+hobby_id integer
+}
+
+Table values_master {
+id integer [pk, increment]
+name varchar
+description text
+display_order integer
+is_active boolean
+}
+
+Table user_values {
+id integer [pk, increment]
+user_id integer
+value_id integer
+importance_score integer
+}
+
+Table personality_traits {
+id integer [pk, increment]
+name varchar
+left_label varchar
+right_label varchar
+display_order integer
+is_active boolean
+}
+
+Table user_personality_scores {
+id integer [pk, increment]
+user_id integer
+trait_id integer
+score integer
+}
+
+Table communication_styles {
+id integer [pk, increment]
+name varchar
+description text
+display_order integer
+is_active boolean
+}
+
+Table user_communication_styles {
+id integer [pk, increment]
+user_id integer
+communication_style_id integer
+}
+
+Table lifestyle_questions {
+id integer [pk, increment]
+question varchar
+display_order integer
+is_active boolean
+}
+
+Table lifestyle_options {
+id integer [pk, increment]
+question_id integer
+option_text varchar
+score integer
+display_order integer
+}
+
+Table user_lifestyle_responses {
+id integer [pk, increment]
+user_id integer
+question_id integer
+option_id integer
+}
+
+Table green_flags {
+id integer [pk, increment]
+name varchar
+display_order integer
+is_active boolean
+}
+
+Table user_green_flags {
+id integer [pk, increment]
+user_id integer
+green_flag_id integer
+}
+
+Table deal_breakers {
+id integer [pk, increment]
+name varchar
+display_order integer
+is_active boolean
+}
+
+Table user_deal_breakers {
+id integer [pk, increment]
+user_id integer
+deal_breaker_id integer
+}
+
+Table profile_prompts {
+id integer [pk, increment]
+prompt_text text
+display_order integer
+is_active boolean
+}
+
+Table user_prompt_answers {
+id integer [pk, increment]
+user_id integer
+prompt_id integer
+answer text
+}
+
+Table user_match_preferences {
+id integer [pk, increment]
+user_id integer
+min_age integer
+max_age integer
+distance_km integer
+relationship_goal_id integer
+}
+
+Table user_preferred_genders {
+id integer [pk, increment]
+user_id integer
+gender_id integer
+}
+
+Table avatars {
+id integer [pk, increment]
+name varchar
+image_url varchar
+display_order integer
+is_active boolean
+}
+
+Table onboarding_steps {
+id integer [pk, increment]
+title varchar
+description text
+step_order integer
+is_active boolean
+}
+
+Table onboarding_questions {
+id integer [pk, increment]
+step_id integer
+question_type varchar
+question_text text
+selection_limit integer
+required boolean
+display_order integer
+}
+
+Table question_options {
+id integer [pk, increment]
+question_id integer
+label varchar
+value varchar
+weight integer
+display_order integer
+}
+
+Table user_answers {
+id integer [pk, increment]
+user_id integer
+question_id integer
+option_id integer
+text_answer text
+}
+
+Table user_matching_vectors {
+id integer [pk, increment]
+user_id integer
+interest_vector text
+personality_vector text
+lifestyle_vector text
+values_vector text
+communication_vector text
+overall_vector text
+updated_at timestamp
+}
+
+Ref: user_profiles.user_id > users.id
+Ref: onboarding_progress.user_id > users.id
+
+Ref: user_profiles.gender_id > genders.id
+Ref: user_profiles.avatar_id > avatars.id
+
+Ref: interests.category_id > interest_categories.id
+
+Ref: user_interests.user_id > users.id
+Ref: user_interests.interest_id > interests.id
+
+Ref: user_hobbies.user_id > users.id
+Ref: user_hobbies.hobby_id > hobbies.id
+
+Ref: user_values.user_id > users.id
+Ref: user_values.value_id > values_master.id
+
+Ref: user_personality_scores.user_id > users.id
+Ref: user_personality_scores.trait_id > personality_traits.id
+
+Ref: user_communication_styles.user_id > users.id
+Ref: user_communication_styles.communication_style_id > communication_styles.id
+
+Ref: lifestyle_options.question_id > lifestyle_questions.id
+
+Ref: user_lifestyle_responses.user_id > users.id
+Ref: user_lifestyle_responses.question_id > lifestyle_questions.id
+Ref: user_lifestyle_responses.option_id > lifestyle_options.id
+
+Ref: user_green_flags.user_id > users.id
+Ref: user_green_flags.green_flag_id > green_flags.id
+
+Ref: user_deal_breakers.user_id > users.id
+Ref: user_deal_breakers.deal_breaker_id > deal_breakers.id
+
+Ref: user_prompt_answers.user_id > users.id
+Ref: user_prompt_answers.prompt_id > profile_prompts.id
+
+Ref: user_match_preferences.user_id > users.id
+Ref: user_match_preferences.relationship_goal_id > relationship_goals.id
+
+Ref: user_preferred_genders.user_id > users.id
+Ref: user_preferred_genders.gender_id > genders.id
+
+Ref: onboarding_questions.step_id > onboarding_steps.id
+
+Ref: question_options.question_id > onboarding_questions.id
+
+Ref: user_answers.user_id > users.id
+Ref: user_answers.question_id > onboarding_questions.id
+Ref: user_answers.option_id > question_options.id
+
+Ref: user_matching_vectors.user_id > users.id
